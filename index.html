@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><title>Imóvel Finder</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c2e;--panel2:#18243a;--line:#293750;--text:#edf3fc;--muted:#9eacc1;--accent:#f59e0b;--accent2:#fbbf24;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#111c30);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{padding:22px max(20px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0b1220eF;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:var(--accent);color:#1a2434;display:grid;place-items:center;font-size:23px;font-weight:900}.brand strong{font-size:18px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}
+.status{font-size:12px;color:var(--green);border:1px solid #23634f;border-radius:30px;padding:6px 11px}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:.17em;font-weight:800}.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:7px 0}.hero p{color:var(--muted);margin:0;max-width:650px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:10px;cursor:pointer}.tab.active{background:#3a2a12;border-color:#8b5b12;color:#ffcf70}
+.layout{display:grid;grid-template-columns:1fr;gap:18px}.card{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 35px #0002}.card h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.section{padding:17px 0;border-top:1px solid var(--line)}.section:first-of-type{border-top:0}.section h3{font-size:13px;color:#dce6f5;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0c1525;border:1px solid #30405b;border-radius:9px;color:var(--text);padding:11px 12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:76px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;align-items:center;gap:7px;background:#0c1525;border:1px solid #30405b;padding:8px 10px;border-radius:9px;font-size:12px;color:#d5dfed}.chip input{width:auto;accent-color:var(--accent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:#1b2433}.secondary{background:#202d43;color:#dce6f5;border:1px solid #34445e}
+.sidebox{margin-bottom:14px}.metric{font-size:25px;font-weight:800;margin:4px 0}.muted{color:var(--muted);font-size:12px}.source{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.pill{font-size:10px;color:#f9ca72;background:#493414;padding:3px 7px;border-radius:20px}
+.notice{background:#17243a;border:1px solid #314866;border-radius:11px;padding:12px;color:#b9c9df;font-size:12px;margin-top:14px}
+#feedback{margin-top:12px;color:var(--green);font-size:13px;min-height:20px}
+.hidden{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}header{padding:15px 20px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:15px}.status{display:none}main{padding:22px 13px 40px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">⌂</div><div><strong>IMÓVEL FINDER</strong><small>INTELIGÊNCIA IMOBILIÁRIA</small></div></div><div class="status">● Preferências locais</div></header>
+<main>
+<div class="hero"><div><div class="eyebrow">PAINEL DE PESQUISA</div><h1>Encontre sua próxima oportunidade.</h1><p>Configure uma busca, escolha as fontes e mantenha seus critérios salvos em um só lugar.</p></div></div>
+<nav class="tabs"><button class="tab" data-v="0">Painel</button><button class="tab" data-v="1">Buscar</button><button class="tab" data-v="2">Resultados</button><button class="tab" data-v="3">Oportunidades</button><button class="tab" data-v="4">Leilões</button><button class="tab" data-v="5">Favoritos</button><button class="tab" data-v="6">Histórico</button><button class="tab" data-v="7">Alertas</button><button class="tab" data-v="8">Configurações</button></nav>
+<div id="view"></div><div class="layout" id="form">
+<section class="card" id="filters">
+<h2>Configuração da busca</h2><p class="sub">Os campos abaixo podem ser alterados a qualquer momento.</p>
+<div class="section"><h3>01 · LOCALIZAÇÃO</h3><div class="field"><label for="regions">Cidades, bairros ou condomínios</label><textarea id="regions" placeholder="Ex.: Biguaçu, Deltaville, São José..."></textarea></div></div>
+<div class="section"><h3>02 · TIPO DE IMÓVEL</h3><div class="chips" id="types">
+<label class="chip"><input type="checkbox" value="Terrenos e lotes" checked> Terrenos e lotes</label><label class="chip"><input type="checkbox" value="Casas"> Casas</label><label class="chip"><input type="checkbox" value="Apartamentos"> Apartamentos</label><label class="chip"><input type="checkbox" value="Sítios e chácaras"> Sítios e chácaras</label><label class="chip"><input type="checkbox" value="Imóveis comerciais"> Imóveis comerciais</label><label class="chip"><input type="checkbox" value="Imóveis de leilão" checked> Imóveis de leilão</label></div></div>
+<div class="section"><h3>03 · PREÇO E DIMENSÕES</h3><div class="grid"><div class="field"><label for="uf">Estado (UF)</label><input id="uf" maxlength="2" placeholder="SC"></div><div class="field"><label for="min">Valor mínimo (R$)</label><input id="min" type="number"></div><div class="field"><label for="budget">Valor máximo (R$)</label><input id="budget" type="number" min="0" step="10000" placeholder="400000"></div><div class="field"><label for="area">Metragem mínima (m²)</label><input id="area" type="number" min="0" step="10" placeholder="300"></div><div class="field"><label for="bedrooms">Quartos mínimos (opcional)</label><input id="bedrooms" type="number" min="0" placeholder="Não definido"></div><div class="field"><label for="radius">Abrangência</label><select id="radius"><option>Somente locais informados</option><option>Até 10 km</option><option>Até 25 km</option><option>Até 50 km</option><option>Qualquer localidade da cidade</option></select></div></div></div>
+<div class="section"><h3>04 · FINALIDADE</h3><div class="chips" id="purpose"><label class="chip"><input type="radio" name="purpose" value="Construir minha casa" checked> Construir minha casa</label><label class="chip"><input type="radio" name="purpose" value="Investimento e valorização"> Investimento</label><label class="chip"><input type="radio" name="purpose" value="Construir para vender"> Construir para vender</label><label class="chip"><input type="radio" name="purpose" value="Construir para aluguel"> Construir para aluguel</label><label class="chip"><input type="radio" name="purpose" value="Todas as alternativas"> Todas</label></div></div>
+<div class="section"><h3>05 · FONTES PARA CONSULTAR</h3><div class="chips" id="sources"><label class="chip"><input type="checkbox" value="OLX" checked> OLX</label><label class="chip"><input type="checkbox" value="Facebook Marketplace e grupos" checked> Facebook</label><label class="chip"><input type="checkbox" value="Imobiliárias" checked> Imobiliárias</label><label class="chip"><input type="checkbox" value="Portais imobiliários" checked> Portais imobiliários</label><label class="chip"><input type="checkbox" value="Leilões judiciais e extrajudiciais" checked> Leilões</label><label class="chip"><input type="checkbox" value="Bancos e venda direta" checked> Bancos / venda direta</label></div></div>
+<div class="section"><h3>06 · EXIGÊNCIAS E PRIORIDADES</h3><div class="field"><label for="requirements">Descreva o que é importante (ex.: terreno plano, escritura, condomínio fechado, abaixo do preço de mercado)</label><textarea id="requirements" placeholder="Digite suas exigências..."></textarea></div></div>
+<div class="actions"><button class="btn primary" id="save">Salvar configuração</button><button class="btn primary" id="go">BUSCAR OPORTUNIDADES</button><button class="btn secondary" id="reset">Limpar campos</button></div><div id="feedback" role="status"></div>
+</section>
+
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),ids=['regions','uf','min','budget','area','bedrooms','radius','requirements'];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let db=load('ifDB',{ads:[],hist:[],alerts:[]});
+const keep=()=>{try{localStorage.setItem('ifDB',JSON.stringify(db))}catch{alert('Armazenamento cheio: exporte o backup.')}};
+const checked=g=>[...document.querySelectorAll('#'+g+' input:checked')].map(x=>x.value);
+const prefs=()=>({...Object.fromEntries(ids.map(i=>[i,$(i).value])),types:checked('types'),sources:checked('sources'),purpose:document.querySelector('[name=purpose]:checked')?.value});
+const save=()=>localStorage.setItem('imovelFinderPrefs',JSON.stringify(prefs()));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const num=s=>Number(String(s||'').replace(/[^\d,]/g,'').replace(',','.'))||0;
+const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'não informado';
+const kind=t=>{t=norm(t);return /terreno|lote|gleba/.test(t)?'Terrenos e lotes':/apartamento/.test(t)?'Apartamentos':/sitio|chacara|rural/.test(t)?'Sítios e chácaras':/casa|sobrado/.test(t)?'Casas':/comercial|loja|sala|galpao|predio/.test(t)?'Imóveis comerciais':'Outros'};
+function add(a){const old=db.ads.find(x=>a.url?x.url===a.url:x.id===a.id);
+ if(old){if(a.price&&a.price<old.price){db.alerts.unshift('Preço reduzido: '+a.title+' ('+brl(old.price)+' → '+brl(a.price)+')');old.prices.push([Date.now(),a.price])}Object.assign(old,a,{id:old.id,seen:Date.now()});return 0}
+ db.ads.push({...a,id:a.id||'m'+Date.now(),seen:Date.now(),prices:[[Date.now(),a.price]]});if(match(a))db.alerts.unshift('Novo nos filtros: '+a.title);return 1}
+function match(a){const p=prefs(),places=p.regions.split(/[,\n;]/).map(norm).filter(Boolean),types=p.types.filter(t=>t!=='Imóveis de leilão');
+ return(!p.uf||!a.uf||norm(a.uf)===norm(p.uf))&&(!places.length||places.some(l=>norm(a.city)===l||norm(a.hood+' '+a.title).includes('condominio '+l)||norm(a.hood)===l))&&(types.length?types.includes(a.type):!!a.auction)&&(!a.auction||p.types.includes('Imóveis de leilão'))&&!a.removed&&(!+p.min||a.price>=+p.min)&&(!+p.budget||a.price<=+p.budget)&&(!+p.area||!a.area||a.area>=+p.area)&&(!+p.bedrooms||!a.beds||a.beds>=+p.bedrooms)}
+const ppm=a=>a.area&&a.price?a.price/a.area:0;
+const dup=a=>db.ads.some(b=>b!==a&&norm(b.city)===norm(a.city)&&norm(b.hood)===norm(a.hood)&&b.type===a.type&&a.area&&Math.abs(b.area-a.area)<=a.area*.02&&Math.abs(b.price-a.price)<=a.price*.05);
+function score(a){if(!ppm(a)||a.auction)return null;let c=db.ads.filter(b=>b!==a&&!b.auction&&!dup(b)&&b.type===a.type&&norm(b.city)===norm(a.city)&&ppm(b));const h=c.filter(b=>norm(b.hood)===norm(a.hood));const local=h.length>=5;if(local)c=h;if(c.length<5)return null;
+ const v=c.map(ppm).sort((x,y)=>x-y),m=(v[(v.length-1)>>1]+v[v.length>>1])/2;return{m,est:m*a.area,diff:(ppm(a)/m-1)*100,n:c.length,conf:local&&c.length>=10?'média':'baixa',where:local?'no bairro':'na cidade'}}
+function card(a){const s=score(a);return `<div class="card sidebox"><h2>${esc(a.title)}</h2><p class="sub">${esc(a.city)} ${esc(a.hood)} | ${esc(a.source)} | visto em ${new Date(a.seen).toLocaleDateString('pt-BR')}</p>${a.img?`<img src="${esc(a.img)}" alt="" style="max-width:100%;border-radius:9px">`:''}<div class="metric">${brl(a.price)}</div><div class="muted">${a.area||'?'} m² | ${ppm(a)?brl(ppm(a))+'/m²':'sem R$/m²'} | ${a.beds||'?'} quartos${dup(a)?' | <span class="pill">Possível duplicado</span>':''}</div>${a.appraisal?`<p>Avaliação ${brl(a.appraisal)} (preço ${Math.round((1-a.price/a.appraisal)*100)}% abaixo; avaliação não é valor de mercado)</p>`:''}<div class="notice"><strong>${!s?'Dados insuficientes':s.diff<=-20?'Excelente oportunidade':s.diff<=-10?'Boa oportunidade':s.diff<=10?'Preço dentro do mercado':'Acima do mercado'}</strong><br>${s?`Mediana pedida ${s.where}: ${brl(s.m)}/m². Estimativa: ${brl(s.est)}. Diferença: ${s.diff.toFixed(0)}%. Confiança ${s.conf} (${s.n} anúncios; não considera conservação nem documentos).`:'Estimativa inconclusiva: faltam 5 comparáveis ou a área, ou é leilão.'}</div><textarea data-note="${esc(a.id)}" placeholder="Observações">${esc(a.note)}</textarea><div class="actions"><button class="btn secondary" data-fav="${esc(a.id)}">${a.fav?'♥ Favorito':'♡ Favoritar'}</button>${/^https?:/.test(a.url)?`<a class="btn primary" target="_blank" rel="noopener" href="${esc(a.url)}">Abrir anúncio</a>`:''}</div></div>`}
+let view=1,order='new';
+const F=(i,l)=>`<div class="field"><label>${l}</label><input id="${i}"></div>`;
+function show(v){view=v;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',+b.dataset.v===v));$('form').classList.toggle('hidden',v!==1);const el=$('view');
+ let list=db.ads.filter(v===5?a=>a.fav:v===4?a=>a.auction&&match(a):match);
+ if(v===3)list=list.filter(a=>score(a)?.diff<=-10);
+ const key={price:a=>a.price||1e12,area:a=>-a.area,ppm:a=>ppm(a)||1e12,new:a=>-a.seen,opp:a=>score(a)?.diff??1e9}[order];list.sort((a,b)=>key(a)-key(b));
+ const cards=`<select id="order">${Object.entries({new:'Mais recentes',price:'Menor preço',area:'Maior área',ppm:'Menor R$/m²',opp:'Maior oportunidade'}).map(([k,n])=>`<option value="${k}" ${k===order?'selected':''}>${n}</option>`).join('')}</select><p>${list.length} anúncios</p>`+(list.slice(0,100).map(card).join('')||'<p class="muted">Nada aqui ainda. Importe a lista da Caixa ou cadastre anúncios em Configurações.</p>');
+ const box=x=>`<div class="card sidebox">${x}</div>`;
+ el.innerHTML=v===1?'':v===0?box(`<div class="metric">${db.ads.length} anúncios guardados</div><p>${list.length} nos filtros, ${list.filter(a=>score(a)?.diff<=-10).length} oportunidades</p><p class="muted">Última busca: ${esc(db.hist[0]||'nenhuma')}</p>`):
+ v===2?box('<p class="muted">Coleta do servidor: '+esc(remote.atualizado||'ainda não executada')+'</p>')+cards:
+ v===6?box(db.hist.map(esc).join('<br>')||'Sem buscas.'):
+ v===7?box('<p class="sub">Alertas gerados ao importar ou cadastrar. Não há busca em segundo plano.</p>'+(db.alerts.map(esc).join('<br>')||'Sem alertas.')):
+ v===8?box('<h2>Fontes (última coleta no servidor)</h2>'+(remote.fontes||[]).map(f=>`<div class="source"><span>${esc(f.nome)}<br><span class="muted">${esc(f.detalhe)}</span></span><span class="pill">${esc(f.status)}</span></div>`).join('')):v===4?box('<h2>Custo total de aquisição</h2><p class="sub">Valores estimados por você. Confirme dívidas, ocupação, ações e comissão no edital e na matrícula. Campo vazio não significa sem dívida.</p><div class="grid">'+['Lance','Comissão','ITBI/impostos','Cartório','Despesas judiciais','Dívidas (IPTU/condomínio)','Desocupação','Reformas','Outras','Valor de mercado (sua pesquisa)'].map((l,i)=>F('c'+i,l+' (R$)')).join('')+'</div><div class="metric" id="total"></div>')+cards:cards}
+let remote={};
+async function sync(){try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw 0;remote=await r.json();const old=new Map(db.ads.map(x=>[x.id,x]));db.ads=(remote.imoveis||[]).map(x=>({...x,seen:x.seen*1000,fav:old.get(x.id)?.fav,note:old.get(x.id)?.note}));db.alerts=remote.alertas||[];keep();return true}catch{return false}}
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.v)show(+t.dataset.v);
+ if(t.id==='go'){save();sync().then(ok=>{db.hist.unshift(new Date().toLocaleString('pt-BR')+': '+(ok?db.ads.filter(match).length+' resultados':'falha ao consultar o servidor'));keep();show(2)})}
+ if(t.dataset.fav){const a=db.ads.find(a=>a.id===t.dataset.fav);a.fav=!a.fav;keep();show(view)}
+});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='order'){order=t.value;show(view)}
+ if(t.dataset.note){db.ads.find(a=>a.id===t.dataset.note).note=t.value;keep()}
+});
+document.addEventListener('input',e=>{if(/^c\d$/.test(e.target.id)){const v=i=>num($('c'+i).value),s=[0,1,2,3,4,5,6,7,8].reduce((t,i)=>t+v(i),0);$('total').textContent='Total: '+brl(s)+(v(9)?' | '+((s/v(9)-1)*100).toFixed(0)+'% vs. mercado':'')}});
+$('save').onclick=()=>{save();$('feedback').textContent='✓ Configuração salva neste dispositivo.'};
+$('reset').onclick=()=>{if(confirm('Limpar os campos desta busca?')){localStorage.removeItem('imovelFinderPrefs');location.reload()}};
+const p=load('imovelFinderPrefs');if(p){ids.forEach(i=>$(i).value=p[i]??$(i).value);['types','sources'].forEach(g=>document.querySelectorAll('#'+g+' input').forEach(x=>x.checked=p[g]?.includes(x.value)));document.querySelectorAll('[name=purpose]').forEach(x=>x.checked=x.value===p.purpose)}
+if(!p){$('regions').value='Biguaçu, São José, Palhoça, Florianópolis';$('uf').value='SC';$('budget').value=400000;$('area').value=300;document.querySelectorAll('#types input').forEach(x=>x.checked=['Terrenos e lotes','Casas','Imóveis de leilão'].includes(x.value))}
+show(1);sync();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
